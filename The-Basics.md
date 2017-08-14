@@ -31,6 +31,10 @@ A Group object
 4. [`@optional`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=optional&type=Code) specifies a Group that may or may not match.
 
 ## Expression
-An expression can be a [variable like "?variable"](https://www.w3.org/TR/sparql11-query/#QSynVariables), a literal value, a [JSON-LD value object](https://json-ld.org/spec/latest/json-ld/#dfn-value-object), or of the form `{ <operator> : [<expression>...] }`.
+An expression can be
+1. a [variable like "?variable"](https://www.w3.org/TR/sparql11-query/#QSynVariables),
+2. a literal in JSON's native data types, i.e., number, strings, and booleans,
+3. a [JSON-LD value object](https://json-ld.org/spec/latest/json-ld/#dfn-value-object), or
+4. of the form `{ <operator> : [<expression>...] }`.
 
 The [available operators are here](https://github.com/gsvarovsky/json-rql/blob/master/lib/operators.json) (keyed against their SPARQL equivalents).
