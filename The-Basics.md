@@ -19,7 +19,7 @@ The recognised top-level keys are:
 
 ## JSON-LD-Like Object
 This is a JSON-LD object with the following non-compliances:
-1. Object keys and values can be variables.
+1. Object keys and values can be [variables like "?variable"](https://www.w3.org/TR/sparql11-query/#QSynVariables).
 2. Values can be in-line filters, of the form `{ <operator> : <expression> }`. The object may specify a variable to be matched against the filter by including an `@id` key as well as the operator, like this: `{ "@id" :
  "?variable", <operator> : <expression> }`.
 
