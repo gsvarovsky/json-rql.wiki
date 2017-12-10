@@ -1,6 +1,6 @@
 ![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow.svg)
 
-_Hint: follow the links to see examples in the tests. Note that for now these tests are rather SPARQL-ish, in that they make extensive use of prefixes and IRIs. Your API doesn't have to use these much, if at all._
+_Hint: follow the links to see examples in the tests. Note that for now these tests are rather SPARQL-ish, in that they make extensive use of prefixes and IRIs. Your API doesn't have to use these much, if at all. Also linked are various SPARQL definitions that elaborate the logical concepts._
 
 ## Top-Level Object
 
@@ -10,12 +10,15 @@ The recognised top-level keys are:
 1. [`@context`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=context&type=Code): A [JSON-LD Context](https://json-ld.org/spec/latest/json-ld/#the-context) for the query. This will probably not be mandatory in your API, because it is implicit. For example, using **json-rql** as the body of a `POST` to `http://example.com/my-api/v1/person/query` might have the implicit context of a Person (possibly found at `http://example.com/my-api/v1/person`).
 2. One of four options for the returned data. Again, in a typical API the choice will often be implicit, and the key omitted.
    * [`@construct`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=construct&type=Code) specifies a JSON-LD-like object for the requested data, using variables to place-hold data matched by the `@where` clause.
-   * [`@describe`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=describe&type=Code) specifies a single variable or array of variables. Each matched datum for the identified variables will be output in some suitable expanded format, such as an entity with its top-level properties.
-   * [`@select`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=select&type=Code) specifies a single expression or array of expressions. The output will be a table of atomic values.
+   * [`@describe`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=describe&type=Code) specifies a single Variable Expression or array of Variable Expressions. Each matched datum for the identified variables will be output in some suitable expanded format, such as an entity with its top-level properties.
+   * [`@select`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=select&type=Code) specifies a single Variable Expression or array of Variable Expressions. The output will be a table of atomic values.
    * [`@distinct`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=distinct&type=Code) is like `@select` but returns only unique rows.
 3. [`@where`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=where&type=Code) specifies a pattern to match. This can be a JSON-LD-like object, or a Group.
 4. [`@orderBy`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=orderBy&type=Code) specifies an expression or array of expressions to order the results by.
-5. `@limit` and `@offset` specify integer paging for the results.
+5. [`@groupBy`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=groupBy&type=Code) specifies an expression or an array of expressions to [group the result by](https://www.w3.org/TR/sparql11-query/#groupby).
+6. [`@having`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=having&type=Code) specifies an expression to [filter individual grouped-by members](https://www.w3.org/TR/sparql11-query/#having).
+7. [`@values`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=values&type=Code) specifies a Variable Expression or array of Variable Expressions that define [inline allowable value combinations](https://www.w3.org/TR/sparql11-query/#inline-data) for the query variables.
+8. `@limit` and `@offset` specify integer paging for the results.
 
 ## JSON-LD-Like Object
 This is a JSON-LD object with the following non-compliances:
@@ -38,3 +41,9 @@ An expression can be
 4. of the form `{ <operator> : [<expression>...] }`.
 
 The [available operators are here](https://github.com/gsvarovsky/json-rql/blob/master/lib/operators.json) (keyed against their SPARQL equivalents).
+
+## Variable Expression
+A variable expression is either a plain variable, or an object whose keys are variables, and whose values are expressions whose result will be assigned to the variable, e.g.
+```json
+{ "?a" : { "@avg" : "?size" } }
+```
