@@ -22,7 +22,7 @@ The recognised top-level query keys are:
 
 ## JSON-LD-Like Object
 This is a JSON-LD object with the following non-compliances:
-1. Object keys and values can be [variables like "?variable"](https://www.w3.org/TR/sparql11-query/#QSynVariables).
+1. Object keys and values can be [variables](https://www.w3.org/TR/sparql11-query/#QSynVariables) like `"?variable"`.
 2. Values can be in-line filters, of the form `{ <operator> : <expression> }`. The object may specify a variable to be matched against the filter by including an `@id` key as well as the operator, like this: `{ "@id" :
  "?variable", <operator> : <expression> }`.
 
@@ -35,7 +35,7 @@ A Group object has one or more of the following keys:
 
 ## Expression
 An expression can be
-1. a [variable like "?variable"](https://www.w3.org/TR/sparql11-query/#QSynVariables),
+1. a [variable](https://www.w3.org/TR/sparql11-query/#QSynVariables) like `"?variable"`,
 2. a literal in JSON's native data types, i.e., number, strings, and booleans,
 3. a [JSON-LD value object](https://json-ld.org/spec/latest/json-ld/#dfn-value-object), or
 4. of the form `{ <operator> : [<expression>...] }`.
