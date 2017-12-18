@@ -1,4 +1,4 @@
-# The Basics
+# Syntax
 
 _Hint: follow the links to see examples in the tests. Note that for now these tests are rather SPARQL-ish, in that they make extensive use of prefixes and IRIs. Your API doesn't have to use these much, if at all. Also linked are various SPARQL definitions that elaborate the logical concepts._
 
