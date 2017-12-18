@@ -1,4 +1,4 @@
-![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow.svg)
+_Work in progress_
 
 Imagine for a second that you had a document index like [elasticsearch](https://www.elastic.co/products/elasticsearch) containing Artists, and their birthplaces as nested documents. Well, then you could trivially translate the JSON example in the readme into an elasticsearch query.
 
