@@ -1,4 +1,4 @@
-![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow.svg)
+_Work in progess_
 
 So we've modeled our domain, decided on our initial front- and back-end platforms, data store, and transports. Vertical slices are emerging. The first entities are getting saved and loaded in the UI. Everyone is pysched because we're moving so fast. The service API is emerging; we've drafted some guidelines, just to keep everyone on the same page. JSON for structured entities, readable keys, a few extra specifics for dates and blobs.
 
