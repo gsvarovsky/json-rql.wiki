@@ -37,7 +37,7 @@ A Group object has one or more of the following keys:
 An expression can be
 1. a [variable](https://www.w3.org/TR/sparql11-query/#QSynVariables) like `"?variable"`,
 2. a literal in JSON's native data types, i.e., number, strings, and booleans,
-3. a [JSON-LD value object](https://json-ld.org/spec/latest/json-ld/#dfn-value-object), or
+3. a [JSON-LD value object](https://json-ld.org/spec/latest/json-ld/#value-objects), or
 4. of the form `{ <operator> : [<expression>...] }`.
 
 The [available operators are here](https://github.com/gsvarovsky/json-rql/blob/master/lib/keywords.json).
