@@ -23,7 +23,7 @@ The recognised top-level query keys are:
 ## JSON-LD-Like Object
 This is a JSON-LD object with the following non-compliances:
 1. Object keys and values can be [variables](https://www.w3.org/TR/sparql11-query/#QSynVariables) like `"?variable"`.
-2. Values can be in-line filters, of the form `{ <operator> : <expression> }`. The object may specify a variable to be matched against the filter by including an `@id` key as well as the operator, like this: `{ "@id" :
+2. Values can be in-line filters, of the form `{ <operator> : <expression> }`. The operator is acting as an infix, and in this case the expression represents only the RHS. The object may specify a variable to be matched against the filter by including an `@id` key as well as the operator, like this: `{ "@id" :
  "?variable", <operator> : <expression> }`.
 
 ## Group Object
@@ -38,7 +38,7 @@ An expression can be
 1. a [variable](https://www.w3.org/TR/sparql11-query/#QSynVariables) like `"?variable"`,
 2. a literal in JSON's native data types, i.e., number, strings, and booleans,
 3. a [JSON-LD value object](https://json-ld.org/spec/latest/json-ld/#value-objects), or
-4. of the form `{ <operator> : [<expression>...] }`.
+4. of the form `{ <operator> : [<expression>...] }`. The key is the operator, and the value is the array of arguments. If the operator is unary, the expression need not be wrapped in an array.
 
 The [available operators are here](https://github.com/gsvarovsky/json-rql/blob/master/lib/keywords.json).
 
