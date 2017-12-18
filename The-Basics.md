@@ -43,7 +43,7 @@ An expression can be
 The [available operators are here](https://github.com/gsvarovsky/json-rql/blob/master/lib/keywords.json).
 
 ## Variable Expression
-A variable expression is either a plain variable (e.g. `"?size"`, or an object whose keys are variables, and whose values are expressions whose result will be assigned to the variable, e.g.
+A variable expression is either a plain variable (e.g. `"?size"`), or an object whose keys are variables, and whose values are expressions whose result will be assigned to the variable, e.g.
 ```json
 { "?averageSize" : { "@avg" : "?size" } }
 ```
