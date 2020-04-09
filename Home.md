@@ -30,7 +30,7 @@ This is a JSON-LD object with the following non-compliances:
 A Group object has one or more of the following keys:
 1. [`@graph`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=graph&type=Code) specifies a Subject or an array of Subjects to match.
 2. [`@filter`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=filter&type=Code) specifies a filter or an array of filters, each of the form `{ <operator> : [<expression>...] }`. Note that filters can also be specified in-line inside a Subject, see above.
-3. [`@union`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=union&type=Code) specifies an array of alternative Groups to match.
+3. [`@union`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=union&type=Code) specifies an array of alternative patterns (Subject, Group or Query) to match.
 4. [`@optional`](https://github.com/gsvarovsky/json-rql/search?l=JSON&q=optional&type=Code) specifies a Group that may or may not match.
 
 ## Expression
