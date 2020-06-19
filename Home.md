@@ -1,3 +1,5 @@
+*Head to [json-rql.org](json-rql.org) for syntax documentation*
+
 # Viewpoint 1
 
 Imagine for a second that you had a document index like [elasticsearch](https://www.elastic.co/products/elasticsearch) containing Artists, and their birthplaces as nested documents. Well, then you could trivially translate the JSON example in the readme into an elasticsearch query.
