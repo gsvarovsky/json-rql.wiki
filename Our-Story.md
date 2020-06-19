@@ -1,7 +1,0 @@
-_Work in progess_
-
-So we've modeled our domain, decided on our initial front- and back-end platforms, data store, and transports. Vertical slices are emerging. The first entities are getting saved and loaded in the UI. Everyone is pysched because we're moving so fast. The service API is emerging; we've drafted some guidelines, just to keep everyone on the same page. JSON for structured entities, readable keys, a few extra specifics for dates and blobs.
-
-Now the first UI stories for filtering are coming through. Okay, maybe add some query parameters. Maybe one or two extra end-points to cover aggregations. Or maybe we stretch the entity model a little, re-purpose it into a simple query RPC, accommodate pattern matching, maybe some operators.
-
-But... we're feeling conflicted. To keep our API surface under control we've generalised a bit. But now it feels awfully like we're writing a query language. We know way better than to expose our data store's query language, even with tight controls, but writing our own seems like a terrible idea. How do we know our syntax will survive future requirements? Relying on API versioning sounds like a recipe for code bloat, and anyway, are we even sure of the semantics of the current version?
