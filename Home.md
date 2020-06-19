@@ -1,4 +1,4 @@
-*Head to [json-rql.org](json-rql.org) for syntax documentation*
+*Head to [json-rql.org](https://json-rql.org) for syntax documentation*
 
 # Viewpoint 1
 
